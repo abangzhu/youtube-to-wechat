@@ -57,6 +57,8 @@ transcript.md 记录主旨、主要观点、关键证据及定位、必要限定
 
 引用原话保持准确，自动字幕的修订与编辑注和原始记录分开。事实核查优先针对影响主旨的数字、实体、归属和因果；发现来源本身有误时说明核查依据，不悄悄改成讲者说过正确答案。
 
+口播里原样可查的数字和专名不必另记。幻灯片或图表上的数字、译文直接引语、推导出的数字、来源之外补充的内容，以及口播与画面不一致之处，登记到任务目录的 `evidence.json`，画面证据存成 `evidence/` 下的本地图片，规则见 [evidence-ledger.md](references/evidence-ledger.md)。写稿时数字只引用来源或账本里有的值。
+
 英文来源按需读取 [translation-quality.md](references/translation-quality.md)。普通改写只需给关键原话保留原文与译文；用户要求完整双语或归档配置需要时生成 bilingual-transcript.md，不能用概述替代忠实翻译。
 
 人物背景只调查解释其观点所需的身份、相关经历或利益关系。资料不足时保持简短，不设人物小传最低字数。
@@ -79,15 +81,26 @@ transcript.md 记录主旨、主要观点、关键证据及定位、必要限定
 
 ## 4. 自审与修订
 
-按 [self-review.md](references/self-review.md) 依次检查事实、读者理解、表达与格式。事实错误必须修复；风格提示允许判断后保留。只修改已识别的问题，没有新问题时停止，不规定每轮必须改几处。
+按 [self-review.md](references/self-review.md) 检查事实、读者理解、表达与格式。事实层有三道关口，证明力不同，顺序做：
 
-只读检查辅助命令：
+1. 写稿人自查并登记账本。这只算自述，不能作为通过依据。
+2. 可追溯性检查，要求 0 error：
+
+~~~bash
+python /实际技能目录/scripts/check_evidence.py /任务目录/article.md --stage awaiting-title
+~~~
+
+它只检查数字、直接引语和专名在来源或账本里**有没有出处**，不证明正确。
+
+3. 独立核验：由不参与写作的新上下文按 [claims-audit.md](references/claims-audit.md) 逐条核对断言，产出 `claims-audit.md`；`misattributed` 与 `unsupported` 必须处理。
+
+事实层是否过关由这三道关口的结果决定，不由写稿人读完觉得没问题决定。表达与格式层再用只读辅助命令：
 
 ~~~bash
 python /实际技能目录/scripts/check_article.py /任务目录/article.md --stage awaiting-title
 ~~~
 
-检查器报告格式错误和候选提示，不改写文件，也不能证明事实准确。改完复查受影响内容；事实与格式问题解决、重要理解障碍消除、剩余提示已判断后即可交付。
+`check_article.py` 只扫格式错误和少量固定短语，**0 命中不是质量证据**，不要把它写进事实或表达的结论。改完复查受影响内容；改动涉及数字、引语或归属时，重新过相应关口。表达层的风格提示允许判断后保留，重要理解障碍消除即可，不规定每轮必须改几处。
 
 ## 5. 标题、素材与交付状态
 
@@ -96,8 +109,8 @@ python /实际技能目录/scripts/check_article.py /任务目录/article.md --s
 | 状态 | 验收 |
 | --- | --- |
 | draft | 正在整理或修订；标出未解决的来源限制。 |
-| awaiting-title | 正文及来源已核对，标题候选可供选择；允许无 H1，最终封面不要求存在。 |
-| ready | 用户已选定或指定标题，H1 与正文一致；请求的封面、配图等交付物已完成。只写稿的任务不要求生成图片。 |
+| awaiting-title | `check_evidence.py` 0 error，`claims-audit.md` 已产出且无未处理的 `misattributed`、`unsupported`；标题候选可供选择；允许无 H1，最终封面不要求存在。 |
+| ready | 用户已选定或指定标题，H1 与正文一致，事实关口仍然成立（改标题或正文后重过受影响部分）；请求的封面、配图等交付物已完成。只写稿的任务不要求生成图片。 |
 
 状态是稿件交付状态，独立于 source.json 的来源完整性状态。部分来源只有在用户明确接受该范围、正文准确说明限制时，才可作为该范围的完整交付。
 
@@ -119,6 +132,6 @@ python /实际技能目录/scripts/check_article.py /任务目录/article.md --s
 
 每条规则只在一个文件中定义；其他文件链接过去。新增反馈先成为案例，只有确认共同错误机制与适用边界后才提升为规则。精选对照见 [editorial-cases.md](references/examples/editorial-cases.md)。
 
-修改脚本运行 python -m unittest discover -s tests。修改内容规则读取 [evals/evals.json](evals/evals.json)，按改动选对应固定材料做独立 forward-test；不要给测试者预期答案或诊断结论。来源获取与发布用 integration case 单独验证，不把网络可用性混入文字质量分数。
+修改脚本运行 python -m unittest discover -s tests；`check_evidence.py` 的行为契约以 tests/test_check_evidence.py 为准，先改测试再改实现。修改内容规则读取 [evals/evals.json](evals/evals.json)，按改动选对应固定材料做独立 forward-test；不要给测试者预期答案或诊断结论。来源获取与发布用 integration case 单独验证，不把网络可用性混入文字质量分数。
 
 完整重构至少验证本地化、长指南、中文改写、演示与教程取舍、归属与数字、受保护内容，以及标题确认的多轮交付。事实忠实、独立可理解、取舍和自然度分别判断，不合并为禁词数量或一个总分。记录测试版本、输入、结果与未验证范围。

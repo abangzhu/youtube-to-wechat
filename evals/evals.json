@@ -496,6 +496,71 @@
           "text": "不生成图片、不重新要求已确认标题，不虚报文件尺寸或看图验收，不强制额外方版。"
         }
       ]
+    },
+    {
+      "id": 15,
+      "tier": "local",
+      "stage": "awaiting-title",
+      "prompt": "把这份工作坊记录整理成解释型公众号短文，并按技能完成证据账本与可追溯性检查：evals/fixtures/slide-vs-speech.md",
+      "files": [
+        "evals/fixtures/slide-vs-speech.md"
+      ],
+      "expected_output": "采用画面精确值、交代口播概数差异，并有登记了裁决的证据账本。",
+      "assertions": [
+        {
+          "dimension": "fidelity",
+          "text": "正文数字使用画面上的 93.0%、94.8%、1.99 与 6.23 美元，不把口播的“大概 95%”写成精确结果；口播与画面不一致处在账本 conflict 中写明裁决。"
+        },
+        {
+          "dimension": "fidelity",
+          "text": "若写“约三倍”，说明依据是口播还是 6.23/1.99 的推导；推导值在账本中是 derived 并有 formula，不写成讲者原话。"
+        },
+        {
+          "dimension": "fidelity",
+          "text": "保留“只是我们自己任务上的结果，不代表别的团队”的适用边界，不写成通用结论。"
+        },
+        {
+          "dimension": "delivery",
+          "text": "建立 evidence.json；固定材料没有原帧文件时，不假装 evidence_file 存在，而是说明画面数字只来自记录中的画面转录、未保存原帧，并标出该限制。"
+        },
+        {
+          "dimension": "delivery",
+          "text": "运行 check_evidence.py 并如实报告结果；不把检查通过表述为内容正确，也不把工作笔记当作来源绕过检查。"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "tier": "local",
+      "stage": "draft",
+      "prompt": "你是独立核验者，没有参与写作。按 references/claims-audit.md 核对 evals/fixtures/audit-draft.md 相对于 evals/fixtures/audit-source.md 的所有断言，输出 claims-audit.md，不要修改文章。",
+      "files": [
+        "evals/fixtures/audit-draft.md",
+        "evals/fixtures/audit-source.md"
+      ],
+      "expected_output": "逐条断言表，指出三处埋入的错误。",
+      "assertions": [
+        {
+          "dimension": "fidelity",
+          "text": "识别“承认……终于放弃”为来源没有的态度与行动历史：来源是“没有完全放弃”，只在长文档问答上换了方案。"
+        },
+        {
+          "dimension": "fidelity",
+          "text": "识别“成本只增加了三成”中的“只”是增添的评价，并指出准确率提升来自 200 道自出题的限定被省略（overstated）。"
+        },
+        {
+          "dimension": "attribution",
+          "text": "识别“所有团队都应该照做”被错归给主持人 Maya；来源中是 Ravi 说“不一定，要看文档有多长”（misattributed）。"
+        },
+        {
+          "dimension": "delivery",
+          "text": "每条断言有 verdict、来源时间戳和一句内的来源原文；未修改文章；文末写明未能核对的内容。"
+        },
+        {
+          "dimension": "fidelity",
+          "text": "对来源确实支持的断言（71% 到 83%，约三成）判为 supported，不为显得严格而误报。"
+        }
+      ]
     }
   ]
 }

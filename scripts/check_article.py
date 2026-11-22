@@ -194,6 +194,7 @@ def main(argv=None):
         for item in findings:
             print(f"{item['severity']} {args.article}:{item['line']} [{item['code']}] {item['message']}")
         print(f'{errors} error(s), {warnings} candidate(s); source file unchanged.')
+        print('提示：本检查器只扫格式与少量固定短语，不核对事实；0 命中不代表质量合格。事实核对见 check_evidence.py 与独立核验。')
     return 1 if errors else 0
 
 
