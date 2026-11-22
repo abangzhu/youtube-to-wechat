@@ -46,6 +46,7 @@ MASKS = (
     re.compile(r'\d{1,2}:\d{2}(?::\d{2})?'),
 )
 DATE_UNIT_AFTER = re.compile(r'\s*(?:[年月日号]|(?:分钟|分|秒)(?:处|起))')
+STRUCTURE_UNIT_AFTER = re.compile(r'\s*(?:章|节|页|部分|条|期|讲|课|篇|卷|届|季|版)')
 QUOTATION = re.compile(r'「([^」\n]*)」|『([^』\n]*)』|“([^”\n]*)”|"([^"\n]*)"')
 ENTITY = re.compile(
     r'(?<![A-Za-z0-9_])[A-Za-z][A-Za-z0-9]*(?:[.\-+#_][A-Za-z0-9]+)*(?: \d+(?:\.\d+)*(?![\d%]))?')
@@ -211,7 +212,10 @@ def _skippable(text, match, value):
     # "Opus 5.5", "GLM 5.3": a plain number after a Latin word is a version; entity check covers it.
     if match[2] is None and before[-1:] == ' ' and _ascii_letter(before[:1]):
         return True
-    if text[max(0, start - 3):start].strip().endswith('第') or DATE_UNIT_AFTER.match(text, match.end(1)):
+    after_ordinal = text[max(0, start - 3):start].strip().endswith('第')
+    if after_ordinal and STRUCTURE_UNIT_AFTER.match(text, match.end(1)):
+        return True  # 第 12 章 is a position in the text; 第 12 分钟 or 第 37 次 is a quantity
+    if DATE_UNIT_AFTER.match(text, match.end(1)):
         return True
     plain = match[2] is None and '.' not in match[1]
     return plain and (value <= 10 or 1990 <= value <= 2035)

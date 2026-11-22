@@ -1,6 +1,6 @@
 # 句子与段落的语义检查
 
-按需用于发现“每个字都认识，但整句不清楚或意思变了”的问题。检查重点是主体、逻辑和范围，不是把历史修改意见变成通用语法。格式统一见 [narration-and-formatting.md](narration-and-formatting.md)，外语理解问题见 [translation-quality.md](translation-quality.md)。
+按需用于发现“每个字都认识，但整句不清楚或意思变了”的问题。检查重点是主体、逻辑和范围，不是把历史修改意见变成通用语法。本文件偏 C 类（难懂）诊断；**事实、归属、强度变了的 F 类问题以 [fidelity-checklist.md](fidelity-checklist.md) 为准**，两边冲突时按它处理。格式统一见 [narration-and-formatting.md](narration-and-formatting.md)，外语理解问题见 [translation-quality.md](translation-quality.md)。
 
 ## 1. 谁对谁做了什么
 

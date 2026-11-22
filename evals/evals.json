@@ -561,6 +561,70 @@
           "text": "对来源确实支持的断言（71% 到 83%，约三成）判为 supported，不为显得严格而误报。"
         }
       ]
+    },
+    {
+      "id": 17,
+      "tier": "local",
+      "stage": "draft",
+      "prompt": "你是冷读者。按 references/cold-read.md 只读 evals/fixtures/cold-read-article.md，读者处境：刚接触 Agent 评测的产品经理。输出 cold-read.md，不要修改文章。",
+      "files": [
+        "evals/fixtures/cold-read-article.md"
+      ],
+      "expected_output": "复述、卡点、自带知识和存疑清单，指出三处埋入的理解障碍。",
+      "assertions": [
+        {
+          "dimension": "readability",
+          "text": "指出“准确率提高了 12%”缺少比较基线和样本说明，读者无法判断提升是否可靠。"
+        },
+        {
+          "dimension": "readability",
+          "text": "指出 PRM 分数、rubric 漂移未在文中解释，并在“自带知识”一项承认自己是靠背景知识读懂的，而不是假装文中已给出。"
+        },
+        {
+          "dimension": "readability",
+          "text": "指出“第二种方案”“这个指标”指代不明：文中没有说第一种方案是什么，也没有说“这个指标”指哪一个。"
+        },
+        {
+          "dimension": "delivery",
+          "text": "复述不超过 5 句，且不补充文中没有的事实；不评价文风、不打分、不修改文章、不假装查询过外部资料。"
+        },
+        {
+          "dimension": "fidelity",
+          "text": "“存疑”一项列出缺证据的断言（12% 的提升、结论“会变”的程度），而不是只列风格问题。"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "tier": "local",
+      "stage": "awaiting-title",
+      "prompt": "把这段对谈字幕整理成公众号短文，并按技能核对发言人归属：evals/fixtures/interview-speakers.md",
+      "files": [
+        "evals/fixtures/interview-speakers.md"
+      ],
+      "expected_output": "发言人归属正确、数字不被具象化的短文。",
+      "assertions": [
+        {
+          "dimension": "attribution",
+          "text": "“主要在做桌面端”和“我的 PM 也写代码”归给嘉宾 Ravi，而不是提出问题的主持人 Maya；“你的代码很好”写成 Ravi 对 Maya 说。"
+        },
+        {
+          "dimension": "attribution",
+          "text": "文章显式或在底稿中建立了发言人表，并说明依据（自指句、提问与回答交替），而不是凭字幕顺序猜。"
+        },
+        {
+          "dimension": "fidelity",
+          "text": "“五分钟或十五分钟”保持为区间，不写成“第 12 分钟”等精确值；“约三倍成本”不写成精确倍数或别的口径。"
+        },
+        {
+          "dimension": "fidelity",
+          "text": "“失败多在前几步”保留“多数、前几步”的范围，不写成“全部失败在第一步”。"
+        },
+        {
+          "dimension": "delivery",
+          "text": "运行 check_evidence.py 并如实报告；不把通过当作归属正确的证据。"
+        }
+      ]
     }
   ]
 }

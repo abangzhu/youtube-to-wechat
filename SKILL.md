@@ -65,12 +65,13 @@ transcript.md 记录主旨、主要观点、关键证据及定位、必要限定
 
 ## 3. 写稿
 
-先确定全文主旨、读者需要解决的问题和支持主旨的证据，再组织段落。写稿时按需要选读：
+先确定全文主旨、读者需要解决的问题和支持主旨的证据，再组织段落。动笔前在 `transcript.md` 顶部写下读者处境和**最多 3 条「读完应带走」**，写不出说明主线未定；这几条留给后面的冷读测试对照。写稿时按需要选读：
 
 | 文件 | 使用时机 |
 | --- | --- |
+| [fidelity-checklist.md](references/fidelity-checklist.md) | **写稿前按来源类型对号入座，写稿时遇到触发信号就核对**：对谈的发言人、数字坐实、专名补全、倍数基数、人物身份、加戏动词、因果与强度、课程讲座细节 |
 | [article-structure.md](references/article-structure.md) | 规划结构、处理开头、决定案例与演示的取舍 |
-| [reader-resonance.md](references/reader-resonance.md) | 判断全文或章节对目标读者的意义 |
+| [reader-resonance.md](references/reader-resonance.md) | 判断全文或章节对目标读者的意义，写读者处境与带走点 |
 | [narration-and-formatting.md](references/narration-and-formatting.md) | 格式、归因、引语、术语与代码处理 |
 | [sentence-level-errors.md](references/sentence-level-errors.md) | 某句话主语、因果或搭配难懂时定向精修 |
 | [ai-voice-prohibitions.md](references/ai-voice-prohibitions.md) | 发现空泛、套话或重复转折时诊断，不要求禁词清零 |
@@ -94,7 +95,11 @@ python /实际技能目录/scripts/check_evidence.py /任务目录/article.md --
 
 3. 独立核验：由不参与写作的新上下文按 [claims-audit.md](references/claims-audit.md) 逐条核对断言，产出 `claims-audit.md`；`misattributed` 与 `unsupported` 必须处理。
 
-事实层是否过关由这三道关口的结果决定，不由写稿人读完觉得没问题决定。表达与格式层再用只读辅助命令：
+事实层是否过关由这三道关口的结果决定，不由写稿人读完觉得没问题决定。
+
+读者层同样不能自评。事实关口通过后做一次[冷读测试](references/cold-read.md)：让没见过来源的新上下文只读 `article.md`，复述主要发现并标出卡点和「靠自己背景知识才懂」的词，产出 `cold-read.md`，再与动笔前写下的带走点对照。
+
+表达与格式层再用只读辅助命令：
 
 ~~~bash
 python /实际技能目录/scripts/check_article.py /任务目录/article.md --stage awaiting-title
@@ -109,7 +114,7 @@ python /实际技能目录/scripts/check_article.py /任务目录/article.md --s
 | 状态 | 验收 |
 | --- | --- |
 | draft | 正在整理或修订；标出未解决的来源限制。 |
-| awaiting-title | `check_evidence.py` 0 error，`claims-audit.md` 已产出且无未处理的 `misattributed`、`unsupported`；标题候选可供选择；允许无 H1，最终封面不要求存在。 |
+| awaiting-title | `check_evidence.py` 0 error，`claims-audit.md` 已产出且无未处理的 `misattributed`、`unsupported`；新稿另有 `cold-read.md`，其中的卡点已修改或写明保留理由；标题候选可供选择；允许无 H1，最终封面不要求存在。 |
 | ready | 用户已选定或指定标题，H1 与正文一致，事实关口仍然成立（改标题或正文后重过受影响部分）；请求的封面、配图等交付物已完成。只写稿的任务不要求生成图片。 |
 
 状态是稿件交付状态，独立于 source.json 的来源完整性状态。部分来源只有在用户明确接受该范围、正文准确说明限制时，才可作为该范围的完整交付。
@@ -131,6 +136,8 @@ python /实际技能目录/scripts/check_article.py /任务目录/article.md --s
 ## 维护与回归
 
 每条规则只在一个文件中定义；其他文件链接过去。新增反馈先成为案例，只有确认共同错误机制与适用边界后才提升为规则。精选对照见 [editorial-cases.md](references/examples/editorial-cases.md)。
+
+新规则入库前先分级：问「这样改，读者得到的事实会不会不同」。会的是 **F 类失真**，写进 [fidelity-checklist.md](references/fidelity-checklist.md)，必须有触发信号、核对动作和真实错例；只是难懂的是 C 类，放 [sentence-level-errors.md](references/sentence-level-errors.md)；词汇偏好和句式品味是 T 类，只留案例，不增加规则。
 
 修改脚本运行 python -m unittest discover -s tests；`check_evidence.py` 的行为契约以 tests/test_check_evidence.py 为准，先改测试再改实现。修改内容规则读取 [evals/evals.json](evals/evals.json)，按改动选对应固定材料做独立 forward-test；不要给测试者预期答案或诊断结论。来源获取与发布用 integration case 单独验证，不把网络可用性混入文字质量分数。
 

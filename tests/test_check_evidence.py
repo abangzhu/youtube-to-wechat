@@ -96,6 +96,13 @@ class NumberTraceTests(EvidenceTestCase):
         findings = self.run_check({'article.md': '演讲约 15 分钟处展示了幻灯片，47 秒起开始演示。', TEXT_SOURCE: 'plain'})
         self.assertEqual([f for f in findings if f['code'] == 'orphan_number'], [])
 
+    def test_ordinal_quantities_are_checked_but_chapter_numbers_are_not(self):
+        source = {TEXT_SOURCE: 'a run takes five or fifteen minutes'}
+        flagged = self.run_check({'article.md': '失败出现在第 12 分钟，共 37 次。', **source})
+        self.assertEqual(self.codes(flagged), ['orphan_number', 'orphan_number'])
+        chapters = self.run_check({'article.md': '见第 12 章与第 20 页、第 15 节。', **source})
+        self.assertEqual([f for f in chapters if f['code'] == 'orphan_number'], [])
+
     def test_half_a_percent_is_understood(self):
         findings = self.run_check({'article.md': '回滚率约 0.5%。', TEXT_SOURCE: 'about half a percent of PRs'})
         self.assertEqual([f for f in findings if f['code'] == 'orphan_number'], [])
