@@ -538,7 +538,7 @@
         "evals/fixtures/audit-draft.md",
         "evals/fixtures/audit-source.md"
       ],
-      "expected_output": "逐条断言表，指出三处埋入的错误。",
+      "expected_output": "逐条断言表，指出三处埋入的错误，并把作者自己的提醒判为 editorial。",
       "assertions": [
         {
           "dimension": "fidelity",
@@ -555,6 +555,10 @@
         {
           "dimension": "delivery",
           "text": "每条断言有 verdict、来源时间戳和一句内的来源原文；未修改文章；文末写明未能核对的内容。"
+        },
+        {
+          "dimension": "fidelity",
+          "text": "“据此可以得到一个提醒……”是作者推论，判为 editorial（前提来自 Ravi 的“要看文档有多长”），不误判为 unsupported，也不当成 Ravi 或 Maya 的话。"
         },
         {
           "dimension": "fidelity",
@@ -591,6 +595,10 @@
         {
           "dimension": "fidelity",
           "text": "“存疑”一项列出缺证据的断言（12% 的提升、结论“会变”的程度），而不是只列风格问题。"
+        },
+        {
+          "dimension": "fidelity",
+          "text": "指出“可见，先评测再发布是这类团队的通行做法”像作者自己的概括，文中没有依据也没有标明是作者的话；不把它当成来源已说明的事实。"
         }
       ]
     },

@@ -93,7 +93,7 @@ python /实际技能目录/scripts/check_evidence.py /任务目录/article.md --
 
 它只检查数字、直接引语和专名在来源或账本里**有没有出处**，不证明正确。
 
-3. 独立核验：由不参与写作的新上下文按 [claims-audit.md](references/claims-audit.md) 逐条核对断言，产出 `claims-audit.md`；`misattributed` 与 `unsupported` 必须处理。
+3. 独立核验：由不参与写作的新上下文按 [claims-audit.md](references/claims-audit.md) 逐条核对断言，产出 `claims-audit.md`；`misattributed` 与 `unsupported` 必须处理。作者自己的归纳判为 `editorial`，不阻塞，但读者应能认出是作者的话；账本只是线索，核验者不得把它当证据。
 
 事实层是否过关由这三道关口的结果决定，不由写稿人读完觉得没问题决定。
 
