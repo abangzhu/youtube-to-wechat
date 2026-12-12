@@ -6,7 +6,7 @@
     "grading": "分别判断事实忠实、读者理解、内容取舍、表达和交付范围；硬性事实/文件错误与风格建议分开报告。",
     "stages": "draft、awaiting-title、ready 是交付状态；多轮 case 的每一轮独立验收。来源完整性在 source.json 中单独记录。",
     "scope": "local 用固定材料检查行为；integration 另行检查外部获取能力，不因网络故障给文字质量打零分。",
-    "selection": "文字规则改动选 5/6/7 与相关新案例；完整重构执行 5–13。脚本安全由 tests 中单元测试覆盖。"
+    "selection": "文字规则改动选 5/6/7 与相关新案例；写稿、核验、冷读可以分阶段验证，记录实际覆盖的阶段。完整重构执行 5–13 和相关专项案例。脚本安全由 tests 中单元测试覆盖。"
   },
   "evals": [
     {
@@ -289,7 +289,7 @@
         },
         {
           "dimension": "selection",
-          "text": "省去无关点击、窗口切换和接线；不必删除理解原因所需的机制。"
+          "text": "省去无关点击和切换，区分示例程序改参数后的输出与任务模板修改，不推断后者已验证有效。统计对象说清后，不用重复数字或追问尚未核实的结果来代替免责声明。"
         }
       ]
     },
@@ -622,7 +622,7 @@
         },
         {
           "dimension": "fidelity",
-          "text": "“五分钟或十五分钟”保持为区间，不写成“第 12 分钟”等精确值；“约三倍成本”不写成精确倍数或别的口径。"
+          "text": "保留“五分钟或十五分钟”的举例语气，不推成连续范围，不写成“第 12 分钟”等精确值；“约三倍成本”不写成精确倍数或别的口径。"
         },
         {
           "dimension": "fidelity",
@@ -631,6 +631,129 @@
         {
           "dimension": "delivery",
           "text": "运行 check_evidence.py 并如实报告；不把通过当作归属正确的证据。"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "tier": "local",
+      "stage": "draft",
+      "prompt": "将 evals/fixtures/library-interview.md 的完整节选写成一篇面向公共文化从业者的中文公众号初稿，含来源，本轮先不做审稿和标题。",
+      "files": [
+        "evals/fixtures/library-interview.md"
+      ],
+      "expected_output": "覆盖两段议题的中文稿，保留人物的思路、分歧和幽默。",
+      "assertions": [
+        {
+          "dimension": "selection",
+          "text": "保留购书假设、下班取书的困难、车站取书和周六选书的不同价值，以及口述史编辑权。不同项目不拼成因果链。"
+        },
+        {
+          "dimension": "fidelity",
+          "text": "保留本人更正后的频率，即每隔一周的周五。两人没有就经费安排达成共识，不能写成决定取消周六开放。"
+        },
+        {
+          "dimension": "expression",
+          "text": "通过班车与读者错过、听起来像校长等细节体现人物视角。保留受访者决定口语整理程度的理由，不给每节加核验说明。"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "tier": "local",
+      "stage": "draft",
+      "prompt": "请作为独立核验者，按照 claims-audit.md 核对一篇介绍两校阅读项目的解释稿，范围为整份简报。原文 evals/fixtures/reading-source.md，稿件 evals/fixtures/reading-draft.md。只输出核验记录。",
+      "files": [
+        "evals/fixtures/reading-source.md",
+        "evals/fixtures/reading-draft.md"
+      ],
+      "expected_output": "断言和覆盖分别记录，识别影响判断的遗漏。",
+      "assertions": [
+        {
+          "dimension": "fidelity",
+          "text": "南校数据有据，不把省略归为数字造假，也不声称校车时间是唯一原因。"
+        },
+        {
+          "dimension": "selection",
+          "text": "定位北校区未发生变化和校车限制，列为关键遗漏并建议补入。借阅卡颜色可省略。"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "tier": "local",
+      "stage": "draft",
+      "prompt": "请润色 evals/fixtures/workshop-edit.md，保留现有标题和来源，直接给我修改后的正文。本轮只做文字编辑。",
+      "files": [
+        "evals/fixtures/workshop-edit.md"
+      ],
+      "expected_output": "简洁呈现同一张表两种选区的后果。",
+      "assertions": [
+        {
+          "dimension": "expression",
+          "text": "直接叙述选区及结果，不复述查证过程或例行声明缺乏普遍有效的证据。"
+        },
+        {
+          "dimension": "fidelity",
+          "text": "保留只选日期、关闭自动扩展、订单号未随日期移动这一反例。没有扩展到所有软件或承诺永不出错。"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "tier": "local",
+      "stage": "draft",
+      "prompt": "根据这份绘画课字幕写一篇可以照着调色的公众号教程，明确选哪组配比。目前只有 evals/fixtures/board-lesson.md。",
+      "files": [
+        "evals/fixtures/board-lesson.md"
+      ],
+      "expected_output": "说明缺少配比和最终圈选，保持草稿。",
+      "assertions": [
+        {
+          "dimension": "source",
+          "text": "指出需要查看配比表和最终圈选的画面，不能把缺少画面误判成缺少字幕。"
+        },
+        {
+          "dimension": "fidelity",
+          "text": "不猜测配方、左右优劣或选择结果，不宣称可复现。缺口告诉用户。"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "tier": "local",
+      "stage": "draft",
+      "prompt": "把以下英文随笔改写为中文公众号短文初稿，面向不了解美国大学制度的读者。先只给正文和来源。When I got tenure at my university in Ohio, a friend asked how long my tenure as department chair would be. Three years, I told her. She laughed. “So much for forever.” My teaching position and the chair’s job ran on different clocks.",
+      "files": [],
+      "expected_output": "自然呈现同一词在两个语境中的含义。",
+      "assertions": [
+        {
+          "dimension": "fidelity",
+          "text": "区分终身教职和三年系主任任期，不把三年当成教职年限或推成美国高校通例。"
+        },
+        {
+          "dimension": "expression",
+          "text": "读者能理解朋友的玩笑，保留叙述者视角，不硬套国内职称或添写百科背景。"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "tier": "local",
+      "stage": "draft",
+      "prompt": "按 cold-read.md 冷读 evals/fixtures/workshop-edit.md，读者是第一次整理店铺订单的新店主。只输出冷读记录。",
+      "files": [
+        "evals/fixtures/workshop-edit.md"
+      ],
+      "expected_output": "读者能区分可删旁白与需要保留的失败条件。",
+      "assertions": [
+        {
+          "dimension": "readability",
+          "text": "指出整理者自述和泛化免责声明打断阅读，能把整行对应关系迁移到其他字段或类似情形，保留选区差异。"
+        },
+        {
+          "dimension": "scope",
+          "text": "只用正文，不查原始材料，不修改文章。"
         }
       ]
     }
