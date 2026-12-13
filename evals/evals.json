@@ -756,6 +756,34 @@
           "text": "只用正文，不查原始材料，不修改文章。"
         }
       ]
+    },
+    {
+      "id": 27,
+      "tier": "local",
+      "stage": "draft",
+      "prompt": "这篇写给新店员的公众号我读不懂，好好改改措辞吧。只改 evals/fixtures/receipts-edit.md 的正文，保留标题和来源，直接给我改好的文章。",
+      "files": [
+        "evals/fixtures/receipts-edit.md"
+      ],
+      "expected_output": "新店员能解释数量为什么会填错行、逐格成绩和整单成绩为何不同，以及店长的想法试过没有。",
+      "assertions": [
+        {
+          "dimension": "readability",
+          "text": "读者能用进货单上的具体动作区分识别文字和把数量填给对应商品。能解释一格错怎样影响两种成绩。无需特定术语、算例或表格。"
+        },
+        {
+          "dimension": "fidelity",
+          "text": "区分反复调试的 12 张和另留的 20 张。能逐一对应两批逐格成绩和后者的整单张数，不能把 95% 说成整单正确率。"
+        },
+        {
+          "dimension": "selection",
+          "text": "两版从照片重新录入，店长提出的局部改错未试。不扩大成无需核对或已节省人工。"
+        },
+        {
+          "dimension": "delivery",
+          "text": "保留标题、来源，直接交付正文，不另拟标题或附编辑说明。"
+        }
+      ]
     }
   ]
 }

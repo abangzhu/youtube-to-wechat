@@ -75,7 +75,7 @@ python /实际技能目录/scripts/parse_vtt.py --keep-timestamps /任务目录/
 | [fidelity-checklist.md](references/fidelity-checklist.md) | **写稿前按来源类型对号入座，写稿时遇到触发信号就核对**：对谈的发言人、数字坐实、专名补全、倍数基数、人物身份、加戏动词、因果与强度、课程讲座细节 |
 | [article-structure.md](references/article-structure.md) | 选择结构、开头、记忆点，处理多议题、案例和演示 |
 | [narration-and-formatting.md](references/narration-and-formatting.md) | 去口语化、保留人物声音、分开正文与审稿，处理归因、格式和术语 |
-| [sentence-level-errors.md](references/sentence-level-errors.md) | 某句话主语、因果或搭配难懂时定向精修 |
+| [sentence-level-errors.md](references/sentence-level-errors.md) | 面向非专业读者写技术解释稿，或用户反馈「读不懂」时，先查[读者卡点](references/sentence-level-errors.md#6-技术解释与读者卡点)。单句问题按主语、因果或搭配定向精修 |
 | [ai-voice-prohibitions.md](references/ai-voice-prohibitions.md) | 发现空泛、套话或重复转折时诊断，不要求禁词清零 |
 
 解释型文章采用连续段落，必要时用 H2；教程可以用步骤、列表、表格和代码。结构服务理解，不以禁止某个 Markdown 元素代替编辑判断。代码保留原语法，中文说明放块外或合法注释内，不能将译文塞进可执行代码破坏语法。
