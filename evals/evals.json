@@ -784,6 +784,36 @@
           "text": "保留标题、来源，直接交付正文，不另拟标题或附编辑说明。"
         }
       ]
+    },
+    {
+      "id": 28,
+      "tier": "local",
+      "stage": "draft",
+      "prompt": "把 evals/fixtures/repair-note.md 改写成一篇给小店经营者看的公众号短文。只做本地图文稿，不联网，不需要标题或封面。",
+      "files": [
+        "evals/fixtures/repair-note.md",
+        "evals/fixtures/first-reply.svg",
+        "evals/fixtures/visit.svg"
+      ],
+      "expected_output": "可直接阅读的短文，首次回复和上门两个环节各保留原图与口径，来源可追溯。",
+      "assertions": [
+        {
+          "dimension": "expression",
+          "text": "接单提速为修理铺的预期。正文和图注直接写谁预期什么、实际测了什么，不插入整理者对指标、资料完整性或证据充分性的评语。"
+        },
+        {
+          "dimension": "delivery",
+          "text": "门店周报和文末原作以纯文字归属。正文、图注、来源行无引用超链接或裸网址，底稿保留两个地址。"
+        },
+        {
+          "dimension": "coverage",
+          "text": "两张相似图分别紧邻首次回复和上门案例，能在本地打开并匹配素材清单。仅在底稿里保存或以一张图代替两张不合格。"
+        },
+        {
+          "dimension": "fidelity",
+          "text": "平均首次回复从 8 分钟缩短到 4 分钟，平均上门等待仍为 3 小时，不将预测写成已实现的整体提速。"
+        }
+      ]
     }
   ]
 }

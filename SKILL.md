@@ -11,7 +11,7 @@ description: 将演讲、课程、播客、访谈、网页和文档等来源整�
 
 - 用户明确要求决定范围、读者、稿型、交付物和已授权操作；不能为风格偏好改变来源事实。
 - 事实保真是内容底线：保留主体、归属、因果、概率、比较口径和适用条件。来源观点、事实与编辑推论需要可区分。
-- **正文与审稿分开。** 正文直接讲人、事、观点和依据。用准确的主语、动词和范围限定结论。查证过程、缺证清单、取舍理由留在底稿或审稿记录。删去某项限制会误导读者时，把它写在相关判断旁。修订同样遵循[正文与编辑记录](references/narration-and-formatting.md#正文与编辑记录)。
+- **正文与审稿分开。** 正文直接讲人、事、观点和依据。用准确的主语、动词和范围限定结论。查证过程、缺证清单、取舍理由和整理者对材料的自评留在底稿或审稿记录。删去某项限制会误导读者时，把它写在相关判断旁。修订同样遵循[正文与编辑记录](references/narration-and-formatting.md#正文与编辑记录)。
 - 在上述边界内，优先读者理解和当前稿型的用途，其次采用默认文风。例句和禁词提示只供诊断，不是必须复刻的答案。
 - 格式、引号与术语拼写以 [narration-and-formatting.md](references/narration-and-formatting.md) 为唯一规范；来源与素材状态以各专项指南的契约为准。冲突时采用更具体的适用规则，不反复改回去。
 
@@ -36,7 +36,7 @@ description: 将演讲、课程、播客、访谈、网页和文档等来源整�
 | 来源 | 处理 |
 | --- | --- |
 | YouTube | 读取 [字幕获取与回退](references/youtube-transcript-fallback.md)。优先原声人工字幕，其次原声自动字幕；译文另存。 |
-| 网页 | 提取完整正文、代码、表格和元信息；普通抓取不完整时使用当前可用浏览器工具，排除导航和广告。 |
+| 网页 | 提取完整正文、代码、表格和元信息。按原文顺序清点图文块，保留图与案例的对应关系。普通抓取不完整时使用当前可用浏览器工具，排除导航和广告。 |
 | PDF、DOCX、Markdown、TXT | 用适合格式的工具读取全文；表格、扫描页和图片承载论点时检查原页，不能把抽取文本当作完整视觉内容。 |
 | 用户粘贴文本 | 保存来源文本或放入底稿的原文段，不添加原文没有的作者、日期或 URL。 |
 
@@ -80,7 +80,7 @@ python /实际技能目录/scripts/parse_vtt.py --keep-timestamps /任务目录/
 
 解释型文章采用连续段落，必要时用 H2；教程可以用步骤、列表、表格和代码。结构服务理解，不以禁止某个 Markdown 元素代替编辑判断。代码保留原语法，中文说明放块外或合法注释内，不能将译文塞进可执行代码破坏语法。
 
-遮住图片后，读者仍应理解关键结论。演示重点写具体条件、动作和结果，原因有据才写。过程能解释判断变化或帮助复现时保留。
+公众号默认保留原作讲解案例、比较和推理所用的每张图，随对应段落编排。按[原图保留与验收](references/visual-capture.md#1-什么值得配图)逐图核对。遮住图片后，读者仍应理解关键结论。演示重点写具体条件、动作和结果，原因有据才写。过程能解释判断变化或帮助复现时保留。
 
 ## 4. 自审与修订
 
@@ -121,17 +121,9 @@ python /实际技能目录/scripts/check_article.py /任务目录/article.md --s
 
 状态是稿件交付状态，独立于 source.json 的来源完整性状态。部分来源只有在用户明确接受该范围、正文准确说明限制时，才可作为该范围的完整交付。
 
-需要正文图片时读 [visual-capture.md](references/visual-capture.md)，按其中 assets.json 契约记录素材；无默认配图数量。需要封面时读 [cover-art-guide.md](references/cover-art-guide.md)，使用模板再读 [cover-card-template.md](references/cover-card-template.md)。摘要图仅在帮助理解时使用，见 [article-summary-image.md](references/article-summary-image.md)。
+原作有说明图或稿件需要配图时，按 [visual-capture.md](references/visual-capture.md) 的 assets.json 契约记录素材。需要封面时读 [cover-art-guide.md](references/cover-art-guide.md)，使用模板再读 [cover-card-template.md](references/cover-card-template.md)。摘要图仅在帮助理解时使用，见 [article-summary-image.md](references/article-summary-image.md)。
 
-文章末尾注明来源，如：
-
-~~~text
-内容来源，频道「视频标题」，原视频链接。
-内容来源，作者／机构「文章标题」，原文链接及已知发布日期。
-内容来源，作者／机构「文档标题」，已知日期或版本。
-~~~
-
-不补造缺失元信息。读者需要具体证据时，在相应论点旁附来源，不能只靠文末总链接。
+[外部引用与来源行](references/narration-and-formatting.md#图片链接与来源行)默认用纯文字署名。正文、图注、文末来源与公众号排版稿不加外部引用超链接，网址保存在底稿。
 
 用户要求发布到 Notion 时再读 [publish-to-notion.md](references/publish-to-notion.md)。根据当前连接器能力执行已授权操作，记录结果与缺项；准备好本地稿不等于发布成功。
 
